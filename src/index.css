@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-primary: #14A800;
+    --brand-hover: #108A00;
+    --brand-forest: #13544E;
+    --brand-mint: #E4EBE4;
+    --brand-lime-tint: #F2F7F2;
+    --surface-canvas: #FFFFFF;
+    --surface-subtle: #F9F9F9;
+    --text-primary: #001E00;
+    --text-secondary: #5E6D55;
+    --border-default: #D5E0D5;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--surface-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  }
+}
+
+/* Custom Upwork scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f9f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5e0d5;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5e6d55;
+}
