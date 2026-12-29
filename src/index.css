@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
 @layer base {
   :root {
-    --brand-primary: #14A800;
-    --brand-hover: #108A00;
-    --brand-forest: #13544E;
-    --brand-mint: #E4EBE4;
-    --brand-lime-tint: #F2F7F2;
+    --color-brand-primary: #14A800;
+    --color-brand-hover: #108A00;
+    --color-brand-forest: #13544E;
+    --color-brand-mint: #E4EBE4;
+    --color-brand-lime-tint: #F2F7F2;
     --surface-canvas: #FFFFFF;
     --surface-subtle: #F9F9F9;
     --text-primary: #001E00;
@@ -14,31 +19,35 @@
     --border-default: #D5E0D5;
   }
 
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: var(--text-primary);
     background-color: var(--surface-canvas);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-
-  .font-display {
-    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
-  }
 }
 
-/* Custom DevPort scrollbar */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f9f9f9;
+  background: #F2F7F2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d5e0d5;
+  background: #D5E0D5;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5e6d55;
+  background: #5E6D55;
 }

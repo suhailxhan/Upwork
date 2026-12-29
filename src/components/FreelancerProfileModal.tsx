@@ -86,14 +86,14 @@ export const FreelancerProfileModal: React.FC<FreelancerProfileModalProps> = ({
               <div className="flex items-center gap-2">
                 <h2 className="text-xl sm:text-2xl font-bold text-[#001E00]">{freelancer.name}</h2>
                 {freelancer.badge === 'Top Rated Plus' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-                    <Award className="w-3.5 h-3.5 text-amber-600" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F2F7F2] text-[#001E00] border border-[#D5E0D5]">
+                    <Award className="w-3.5 h-3.5 text-[#14A800]" />
                     <span>Top Rated Plus</span>
                   </span>
                 )}
                 {freelancer.badge === 'Expert-Vetted' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F2F7F2] text-[#001E00] border border-[#D5E0D5]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#14A800]" />
                     <span>Expert-Vetted</span>
                   </span>
                 )}
@@ -171,12 +171,12 @@ export const FreelancerProfileModal: React.FC<FreelancerProfileModalProps> = ({
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {freelancer.featuredWork.map((fw, idx) => (
-                <div key={idx} className="p-4 bg-[#F9F9F9] rounded-2xl border border-[#D5E0D5]">
+                <div key={idx} className="p-4 bg-[#F2F7F2] rounded-2xl border border-[#D5E0D5]">
                   <div className="text-xs font-bold text-[#001E00] mb-1">{fw.title}</div>
                   <div className="text-[11px] text-[#5E6D55] mb-2">
                     Client: {fw.client} · {fw.year}
                   </div>
-                  <div className="text-xs font-medium text-[#14A800] bg-emerald-50 p-2 rounded-lg">
+                  <div className="text-xs font-medium text-[#14A800] bg-[#F2F7F2] p-2 rounded-lg">
                     {fw.outcome}
                   </div>
                 </div>
@@ -251,10 +251,10 @@ export const FreelancerProfileModal: React.FC<FreelancerProfileModalProps> = ({
           {/* Reviews List */}
           <div className="space-y-4">
             {reviews.map((rev) => (
-              <div key={rev.id} className="p-4 bg-[#F9F9F9] rounded-2xl border border-[#D5E0D5]">
+              <div key={rev.id} className="p-4 bg-[#F2F7F2] rounded-2xl border border-[#D5E0D5]">
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center text-[#DF7606]">
+                    <div className="flex items-center text-[#001E00]">
                       {[...Array(rev.rating)].map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 fill-[#DF7606]" />
                       ))}

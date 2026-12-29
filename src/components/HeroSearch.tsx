@@ -1,198 +1,186 @@
 import React, { useState } from 'react';
-import { Search, Sparkles, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
+import { Search, ArrowRight, ShieldCheck, Zap, Sparkles } from 'lucide-react';
 
 interface HeroSearchProps {
-  currentRole: 'CLIENT' | 'FREELANCER';
-  onRoleToggle: (role: 'CLIENT' | 'FREELANCER') => void;
   onSearch: (query: string) => void;
-  onSelectPrompt: (promptText: string) => void;
   onPostJobClick: () => void;
-  onNavigateToJobs: () => void;
+  onBrowseJobsClick: () => void;
+  currentRole: 'CLIENT' | 'FREELANCER';
+  onRoleChange: (role: 'CLIENT' | 'FREELANCER') => void;
 }
 
+const POPULAR_CHIPS = [
+  'Full-Stack Java 21 & React',
+  'Spring Boot Microservices',
+  'AI Workflow Automation',
+  'DevPort Air Design System',
+  'MySQL & JPA Hibernate'
+];
+
+const TRUST_LOGOS = ['AIRBNB', 'DATABRICKS', 'CLOUDFLARE', 'MICROSOFT', 'GRAMMARLY', 'SCALE AI'];
+
 export const HeroSearch: React.FC<HeroSearchProps> = ({
-  currentRole,
-  onRoleToggle,
   onSearch,
-  onSelectPrompt,
   onPostJobClick,
-  onNavigateToJobs
+  onBrowseJobsClick,
+  currentRole,
+  onRoleChange
 }) => {
   const [query, setQuery] = useState('');
 
-  const popularChips = [
-    'Full-Stack Java 21 & React',
-    'Spring Boot Microservices',
-    'AI Workflow Automation',
-    'DevPort Air Design System',
-    'MySQL & JPA Hibernate'
-  ];
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (query.trim()) {
+    if (currentRole === 'FREELANCER') {
+      onBrowseJobsClick();
+    } else {
       onSearch(query.trim());
     }
   };
 
-  const handleChipClick = (chip: string) => {
-    setQuery(chip);
-    onSelectPrompt(chip);
-  };
-
   return (
-    <section className="relative overflow-hidden bg-[#13544E] text-white pt-10 pb-16 lg:py-20">
-      {/* Background Subtle Gradient & Workspace Photo Accent */}
-      <div className="absolute inset-0 opacity-15 pointer-events-none mix-blend-overlay">
+    <section className="relative bg-[#13544E] text-white overflow-hidden">
+      {/* Background workspace photo with deep forest tint */}
+      <div className="absolute inset-0">
         <img
           src="/src/assets/images/hero_upwork_workspace_1797484462490.jpg"
           alt="DevPort Collaborative Loft Workspace"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center opacity-25"
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#001E00]/80 via-[#13544E]/75 to-[#13544E]/65" />
       </div>
 
-      <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Dual Mode Switcher Pill */}
-        <div className="inline-flex items-center p-1 bg-white/10 backdrop-blur-md rounded-full border border-white/20 mb-6">
+      <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 pt-14 pb-12 lg:pt-20 lg:pb-14">
+        {/* Dual-Audience Mode Switcher */}
+        <div className="inline-flex items-center p-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-8">
           <button
-            onClick={() => onRoleToggle('CLIENT')}
-            className={`px-5 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+            type="button"
+            onClick={() => onRoleChange('CLIENT')}
+            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer ${
               currentRole === 'CLIENT'
-                ? 'bg-white text-[#001E00] shadow-md'
-                : 'text-white/80 hover:text-white'
+                ? 'bg-white text-[#001E00] shadow-sm'
+                : 'text-white/85 hover:text-white'
             }`}
           >
             Hire talent
           </button>
           <button
-            onClick={() => onRoleToggle('FREELANCER')}
-            className={`px-5 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+            type="button"
+            onClick={() => onRoleChange('FREELANCER')}
+            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer ${
               currentRole === 'FREELANCER'
-                ? 'bg-white text-[#001E00] shadow-md'
-                : 'text-white/80 hover:text-white'
+                ? 'bg-white text-[#001E00] shadow-sm'
+                : 'text-white/85 hover:text-white'
             }`}
           >
             Find work
           </button>
         </div>
 
-        {/* Hero Headline & Lead */}
-        <div className="max-w-3xl">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-[1.1] mb-6">
-            {currentRole === 'CLIENT' ? (
-              <>
-                Work at the speed <br />
-                <span className="italic font-normal text-[#E4EBE4]">of your ambition.</span>
-              </>
-            ) : (
-              <>
-                Find meaningful work <br />
-                <span className="italic font-normal text-[#E4EBE4]">with top global clients.</span>
-              </>
-            )}
+        {/* Display Headline + Lead Copy */}
+        <div className="max-w-2xl mb-8">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-[-0.02em] text-white mb-5">
+            Work at the speed
+            <br />
+            <em className="italic font-normal">of your ambition.</em>
           </h1>
-          <p className="text-base sm:text-lg text-[#E4EBE4] max-w-2xl mb-8 leading-relaxed">
-            {currentRole === 'CLIENT'
-              ? 'Connect with verified full-stack software engineers, Java & Spring Boot experts, and UI/UX designers ready to scale your mission.'
-              : 'Discover curated engineering contracts, submit proposals to verified enterprise clients, and get protected escrow payments.'}
+          <p className="text-base sm:text-lg text-[#E4EBE4] leading-relaxed">
+            Connect with verified full-stack software engineers, Java &amp; Spring Boot experts, and UI/UX designers ready to scale your mission.
           </p>
         </div>
 
-        {/* AI-Assisted Interactive Search Bar */}
-        <div className="max-w-3xl mb-6">
-          <form
-            onSubmit={handleSubmit}
-            className="flex items-center bg-white rounded-full p-2 pl-6 shadow-2xl border border-white/20 focus-within:ring-2 focus-within:ring-[#14A800]"
+        {/* Pill AI-Assisted Search Bar */}
+        <form
+          onSubmit={handleSubmit}
+          className="max-w-2xl bg-white rounded-full p-1.5 pl-5 flex items-center gap-3 shadow-xl mb-5"
+        >
+          <Search className="w-5 h-5 text-[#5E6D55] shrink-0" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={
+              currentRole === 'CLIENT'
+                ? 'Search top talent by skill (e.g. Java 21, React, Spring Boot, AI)...'
+                : 'Search open contracts (e.g. Spring Boot, React, MySQL)...'
+            }
+            className="flex-1 text-sm text-[#001E00] placeholder:text-[#5E6D55] bg-transparent focus:outline-none min-w-0 py-2"
+          />
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#14A800] hover:bg-[#108A00] text-white text-xs sm:text-sm font-semibold rounded-full transition-colors cursor-pointer shrink-0"
           >
-            <Search className="w-5 h-5 text-[#5E6D55] mr-3 shrink-0" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                currentRole === 'CLIENT'
-                  ? 'Search top talent by skill (e.g. Java 21, React, Spring Boot, AI)...'
-                  : 'Search open contracts and client jobs by keyword...'
-              }
-              className="w-full text-sm sm:text-base text-[#001E00] placeholder:text-[#5E6D55]/70 focus:outline-none bg-transparent"
-            />
-            <button
-              type="submit"
-              className="flex items-center gap-1.5 px-6 py-3 bg-[#14A800] hover:bg-[#108A00] text-white text-xs sm:text-sm font-semibold rounded-full transition-colors cursor-pointer shrink-0 shadow-sm"
-            >
-              <span>{currentRole === 'CLIENT' ? 'Search Talent' : 'Search Jobs'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
-        </div>
+            <span>{currentRole === 'CLIENT' ? 'Search Talent' : 'Find Jobs'}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </form>
 
-        {/* Popular Natural Language Prompt Chips */}
-        <div className="flex flex-wrap items-center gap-2 max-w-3xl mb-12">
-          <span className="text-xs text-[#E4EBE4]/80 flex items-center gap-1 mr-1">
+        {/* Popular Search Chips */}
+        <div className="flex flex-wrap items-center gap-2 max-w-2xl mb-12">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-[#E4EBE4]/90 mr-1">
             <Sparkles className="w-3.5 h-3.5 text-[#14A800]" />
             <span>Popular:</span>
           </span>
-          {popularChips.map((chip) => (
+          {POPULAR_CHIPS.map((chip) => (
             <button
               key={chip}
-              onClick={() => handleChipClick(chip)}
-              className="px-3 py-1.5 text-xs text-white/90 bg-white/10 hover:bg-white/20 rounded-full border border-white/15 transition-colors cursor-pointer whitespace-nowrap"
+              type="button"
+              onClick={() => {
+                setQuery(chip);
+                onSearch(chip);
+              }}
+              className="px-3.5 py-1.5 text-xs font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-full transition-colors cursor-pointer"
             >
               {chip}
             </button>
           ))}
         </div>
 
-        {/* Quick Action Cards Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/15">
-          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
-            <div className="w-10 h-10 rounded-xl bg-[#14A800]/20 flex items-center justify-center shrink-0">
+        {/* 3 Glassmorphic Value Strip Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#14A800]/25 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-[#14A800]" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white">Top 1% Talent Verified</div>
-              <div className="text-xs text-[#E4EBE4]">Rigorous technical vetting</div>
+              <div className="text-sm font-bold text-white">Top 1% Talent Verified</div>
+              <div className="text-xs text-[#E4EBE4]/80">Rigorous technical vetting</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
-            <div className="w-10 h-10 rounded-xl bg-[#14A800]/20 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#14A800]/25 flex items-center justify-center shrink-0">
               <Zap className="w-5 h-5 text-[#14A800]" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white">Zero Upfront Cost</div>
-              <div className="text-xs text-[#E4EBE4]">Post jobs free, pay on completion</div>
+              <div className="text-sm font-bold text-white">Zero Upfront Cost</div>
+              <div className="text-xs text-[#E4EBE4]/80">Post jobs free, pay on completion</div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+          <div className="flex items-center justify-between gap-3.5 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
             <div>
-              <div className="text-sm font-semibold text-white">Have a Project in Mind?</div>
-              <div className="text-xs text-[#E4EBE4]">Post in under 2 minutes</div>
+              <div className="text-sm font-bold text-white">Have a Project in Mind?</div>
+              <div className="text-xs text-[#E4EBE4]/80">Post in under 2 minutes</div>
             </div>
             <button
-              onClick={currentRole === 'CLIENT' ? onPostJobClick : onNavigateToJobs}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#14A800] hover:bg-[#108A00] rounded-full transition-colors cursor-pointer whitespace-nowrap"
+              type="button"
+              onClick={onPostJobClick}
+              className="px-4 py-2 text-xs font-bold bg-[#14A800] hover:bg-[#108A00] text-white rounded-full transition-colors cursor-pointer shrink-0"
             >
-              {currentRole === 'CLIENT' ? 'Post a Job' : 'Browse Jobs'}
+              Post a Job
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Social Proof Strip */}
-      <div className="mt-14 pt-8 border-t border-white/15">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <span className="text-xs font-semibold tracking-wider uppercase text-[#E4EBE4]/70 whitespace-nowrap">
+        {/* Social Proof Logo Strip */}
+        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#E4EBE4]/75">
             Trusted by 800,000+ businesses worldwide
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-8 text-[#E4EBE4]/60 font-semibold tracking-wider text-sm">
-            <span>AIRBNB</span>
-            <span>DATABRICKS</span>
-            <span>CLOUDFLARE</span>
-            <span>MICROSOFT</span>
-            <span>GRAMMARLY</span>
-            <span>SCALE AI</span>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-bold tracking-widest text-white/75">
+            {TRUST_LOGOS.map((logo) => (
+              <span key={logo}>{logo}</span>
+            ))}
           </div>
         </div>
       </div>

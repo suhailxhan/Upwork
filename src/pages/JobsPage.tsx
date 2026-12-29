@@ -145,7 +145,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({ currentUser, onApplyJob, onP
       {loading ? (
         <div className="py-20 text-center text-xs text-[#5E6D55]">Loading open contracts...</div>
       ) : jobs.length === 0 ? (
-        <div className="py-16 text-center bg-[#F9F9F9] rounded-2xl border border-[#D5E0D5]">
+        <div className="py-16 text-center bg-[#F2F7F2] rounded-2xl border border-[#D5E0D5]">
           <Briefcase className="w-10 h-10 text-[#5E6D55] mx-auto mb-3" />
           <h3 className="text-base font-bold text-[#001E00] mb-1">No matching jobs found</h3>
           <p className="text-xs text-[#5E6D55] mb-4">Try adjusting your filters or search keywords.</p>

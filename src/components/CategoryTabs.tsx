@@ -19,18 +19,19 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
 }) => {
   return (
     <div className="space-y-4">
-      {/* Category Tab Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-[#D5E0D5]">
+      {/* Category Horizontal Tabs */}
+      <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-2 border-b border-[#D5E0D5]">
         {categories.map((cat) => {
           const isActive = activeCategory === cat;
           return (
             <button
               key={cat}
+              type="button"
               onClick={() => onSelectCategory(cat)}
-              className={`px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors relative cursor-pointer ${
+              className={`px-4 py-2 text-sm font-medium rounded-full whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#14A800] border-b-2 border-[#14A800] -mb-[1px]'
-                  : 'text-[#5E6D55] hover:text-[#001E00]'
+                  ? 'bg-[#001E00] text-white font-semibold'
+                  : 'text-[#5E6D55] hover:text-[#001E00] hover:bg-[#F2F7F2]'
               }`}
             >
               {cat}
@@ -39,24 +40,23 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
         })}
       </div>
 
-      {/* Sub-Specialty Pills with Available Talent Counts */}
-      <div className="flex flex-wrap items-center gap-2 pt-1">
+      {/* Sub-Specialty Pill Row with Real-Time Counts */}
+      <div className="flex flex-wrap items-center gap-2">
         {subSpecialties.map((sub) => {
           const isSelected = activeSubSpecialty === sub.name;
           return (
             <button
               key={sub.name}
+              type="button"
               onClick={() => onSelectSubSpecialty(sub.name)}
-              className={`flex items-center gap-2 px-3.5 py-1.5 text-xs rounded-full border transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-[#14A800] text-white border-[#14A800] shadow-sm font-semibold'
-                  : 'bg-[#F2F7F2] text-[#001E00] border-[#D5E0D5] hover:border-[#001E00]'
+                  ? 'bg-[#F2F7F2] text-[#001E00] border-[#14A800] font-semibold'
+                  : 'bg-white text-[#5E6D55] border-[#D5E0D5] hover:border-[#001E00] hover:text-[#001E00]'
               }`}
             >
               <span>{sub.name}</span>
-              <span className={`text-[11px] ${isSelected ? 'text-white/80' : 'text-[#5E6D55]'}`}>
-                · {sub.count}
-              </span>
+              <span className="text-[#5E6D55] ml-1">· {sub.count} available</span>
             </button>
           );
         })}

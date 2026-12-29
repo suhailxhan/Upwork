@@ -114,7 +114,7 @@ export const SubmitProposalModal: React.FC<SubmitProposalModalProps> = ({
                   min="1"
                   value={bidAmount}
                   onChange={(e) => setBidAmount(e.target.value)}
-                  className="w-full text-xs sm:text-sm pl-8 pr-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+                  className="w-full text-xs sm:text-sm pl-8 pr-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
                 />
               </div>
             </div>
@@ -126,7 +126,7 @@ export const SubmitProposalModal: React.FC<SubmitProposalModalProps> = ({
               <select
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+                className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
               >
                 <option value="Less than 1 month">Less than 1 month</option>
                 <option value="1 to 3 months">1 to 3 months</option>
@@ -147,12 +147,12 @@ export const SubmitProposalModal: React.FC<SubmitProposalModalProps> = ({
               value={coverLetter}
               onChange={(e) => setCoverLetter(e.target.value)}
               placeholder="Explain why you are the best fit for this project, relevant frameworks used, and initial implementation thoughts..."
-              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
             />
           </div>
 
           {/* DevPort Protection Notice */}
-          <div className="flex items-center gap-2 p-3 bg-emerald-50 rounded-xl text-emerald-800 text-[11px]">
+          <div className="flex items-center gap-2 p-3 bg-[#F2F7F2] rounded-xl text-[#001E00] text-[11px]">
             <ShieldCheck className="w-4 h-4 text-[#14A800] shrink-0" />
             <span>Includes DevPort Hourly Payment Protection & Milestone Escrow.</span>
           </div>

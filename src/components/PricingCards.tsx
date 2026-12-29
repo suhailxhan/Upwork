@@ -7,40 +7,41 @@ interface PricingCardsProps {
 
 export const PricingCards: React.FC<PricingCardsProps> = ({ onSelectPlan }) => {
   return (
-    <section id="pricing-section" className="py-16 bg-[#F9F9F9] border-t border-[#D5E0D5]">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#14A800] mb-2">
+    <section id="pricing-section" className="bg-[#F2F7F2] border-y border-[#D5E0D5] py-16">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
+        <div className="max-w-2xl mb-10">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#14A800]">
             Flexible Plans
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#001E00] mb-4">
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#001E00] mt-1">
             Transparent pricing for every stage
           </h2>
-          <p className="text-sm text-[#5E6D55]">
+          <p className="text-sm sm:text-base text-[#5E6D55] mt-2">
             Start free and pay only when you hire, or upgrade to Business Plus for curated shortlists and dedicated staffing assistance.
           </p>
         </div>
 
-        {/* 2-Column Side-by-Side Comparison */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Basic Plan */}
-          <div className="bg-white rounded-2xl border border-[#D5E0D5] p-8 flex flex-col justify-between shadow-sm hover:border-[#001E00] transition-colors">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
+          {/* Basic Card */}
+          <div className="bg-white rounded-2xl border border-[#D5E0D5] p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-bold text-[#001E00]">Basic</h3>
-                <span className="text-xs font-semibold px-2.5 py-1 bg-[#F2F7F2] text-[#5E6D55] rounded-full">
-                  Standard Access
-                </span>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="text-2xl font-bold text-[#001E00]">Basic</h3>
+                  <div className="text-xs font-semibold text-[#5E6D55] mt-0.5">Standard Access</div>
+                </div>
               </div>
-              <div className="mb-6">
-                <span className="text-4xl font-bold text-[#001E00]">$0</span>
-                <span className="text-xs text-[#5E6D55] ml-1">free forever</span>
+
+              <div className="flex items-baseline gap-1.5 mb-4">
+                <span className="font-display text-4xl font-medium text-[#001E00]">$0</span>
+                <span className="text-sm text-[#5E6D55]">free forever</span>
               </div>
-              <p className="text-xs sm:text-sm text-[#5E6D55] mb-8 leading-relaxed">
+
+              <p className="text-sm text-[#5E6D55] leading-relaxed mb-6">
                 Everything you need to post jobs, review proposals, and hire skilled freelancers on your own terms.
               </p>
 
-              <div className="space-y-3.5 mb-8">
+              <ul className="space-y-3 mb-8">
                 {[
                   'Unlimited free job postings',
                   'Direct access to global talent directory',
@@ -48,46 +49,48 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ onSelectPlan }) => {
                   'In-app collaborative messaging and workroom',
                   'Standard 5% client marketplace fee'
                 ].map((feat) => (
-                  <div key={feat} className="flex items-start gap-2.5 text-xs text-[#001E00]">
+                  <li key={feat} className="flex items-start gap-2.5 text-sm text-[#001E00]">
                     <Check className="w-4 h-4 text-[#14A800] shrink-0 mt-0.5" />
                     <span>{feat}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <button
+              type="button"
               onClick={() => onSelectPlan('Basic')}
-              className="w-full py-3 text-xs font-bold text-[#001E00] hover:text-white bg-transparent hover:bg-[#001E00] border border-[#001E00] rounded-full transition-colors cursor-pointer text-center"
+              className="w-full py-3 text-sm font-semibold text-[#14A800] bg-white border border-[#14A800] hover:bg-[#F2F7F2] rounded-full transition-colors cursor-pointer"
             >
               Get started for free
             </button>
           </div>
 
-          {/* Business Plus Plan */}
+          {/* Business Plus Card */}
           <div className="relative bg-white rounded-2xl border-2 border-[#14A800] p-8 flex flex-col justify-between shadow-lg">
-            {/* Top Right Popular Badge */}
-            <div className="absolute -top-3.5 right-8 px-3.5 py-1 bg-[#14A800] text-white text-xs font-bold rounded-full shadow-sm flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-white" />
+            <span className="absolute -top-3 right-6 inline-flex items-center gap-1 px-3 py-1 bg-[#14A800] text-white text-xs font-bold rounded-full shadow-sm">
+              <Sparkles className="w-3 h-3" />
               <span>Popular</span>
-            </div>
+            </span>
 
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-bold text-[#001E00]">Business Plus</h3>
-                <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-[#14A800] rounded-full">
-                  High-Touch Staffing
-                </span>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="text-2xl font-bold text-[#001E00]">Business Plus</h3>
+                  <div className="text-xs font-semibold text-[#14A800] mt-0.5">High-Touch Staffing</div>
+                </div>
               </div>
-              <div className="mb-6">
-                <span className="text-4xl font-bold text-[#001E00]">$49</span>
-                <span className="text-xs text-[#5E6D55] ml-1">/ month</span>
+
+              <div className="flex items-baseline gap-1.5 mb-4">
+                <span className="font-display text-4xl font-medium text-[#001E00]">$49</span>
+                <span className="text-sm text-[#5E6D55]">/ month</span>
               </div>
-              <p className="text-xs sm:text-sm text-[#5E6D55] mb-8 leading-relaxed">
+
+              <p className="text-sm text-[#5E6D55] leading-relaxed mb-6">
                 Accelerated hiring with pre-vetted candidate shortlists, priority talent matching, and team collaboration.
               </p>
 
-              <div className="space-y-3.5 mb-8">
+              <ul className="space-y-3 mb-8">
                 {[
                   'Curated talent shortlists delivered in 24 hours',
                   'Guaranteed access to Top Rated Plus & Expert-Vetted talent',
@@ -96,17 +99,18 @@ export const PricingCards: React.FC<PricingCardsProps> = ({ onSelectPlan }) => {
                   'Team workspaces with custom role permissions',
                   'Priority 24/7 technical customer support'
                 ].map((feat) => (
-                  <div key={feat} className="flex items-start gap-2.5 text-xs text-[#001E00]">
+                  <li key={feat} className="flex items-start gap-2.5 text-sm text-[#001E00]">
                     <Check className="w-4 h-4 text-[#14A800] shrink-0 mt-0.5" />
-                    <span className="font-medium">{feat}</span>
-                  </div>
+                    <span>{feat}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <button
+              type="button"
               onClick={() => onSelectPlan('Business Plus')}
-              className="w-full py-3 text-xs font-bold text-white bg-[#14A800] hover:bg-[#108A00] rounded-full transition-colors cursor-pointer text-center shadow-sm"
+              className="w-full py-3 text-sm font-semibold text-white bg-[#14A800] hover:bg-[#108A00] rounded-full transition-colors cursor-pointer"
             >
               Start 30-day free trial
             </button>

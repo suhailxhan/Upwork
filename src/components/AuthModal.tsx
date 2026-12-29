@@ -164,7 +164,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Jane Doe"
-                    className="w-full text-xs sm:text-sm pl-9 pr-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+                    className="w-full text-xs sm:text-sm pl-9 pr-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
                   />
                 </div>
               </div>
@@ -213,7 +213,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full text-xs sm:text-sm pl-9 pr-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+                className="w-full text-xs sm:text-sm pl-9 pr-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
               />
             </div>
           </div>

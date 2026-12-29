@@ -1,5 +1,17 @@
 import React, { useState } from 'react';
-import { ChevronDown, Briefcase, Plus, User as UserIcon, LogOut, Sparkles } from 'lucide-react';
+import {
+  ChevronDown,
+  Plus,
+  Briefcase,
+  LogOut,
+  Code2,
+  Cpu,
+  Palette,
+  TrendingUp,
+  BarChart3,
+  FileText,
+  ArrowRight
+} from 'lucide-react';
 import { User } from '../../server';
 
 interface HeaderProps {
@@ -13,6 +25,53 @@ interface HeaderProps {
   onNavigate: (view: 'home' | 'jobs' | 'dashboard') => void;
 }
 
+const MEGA_MENU_CATEGORIES = [
+  {
+    id: 'dev',
+    label: 'Development & IT',
+    icon: Code2,
+    items: [
+      { title: 'Full-Stack Java & React', desc: 'Java 21, Spring Boot 3, REST APIs, React 19' },
+      { title: 'Spring Boot Microservices', desc: 'Event-driven systems, Hibernate JPA & MySQL' },
+      { title: 'Cloud & DevOps Engineers', desc: 'AWS, Docker, Kubernetes & CI/CD pipelines' },
+      { title: 'Frontend Architecture', desc: 'TypeScript, Tailwind CSS & design systems' }
+    ]
+  },
+  {
+    id: 'ai',
+    label: 'AI & Automation',
+    icon: Cpu,
+    items: [
+      { title: 'LLM & RAG Engineers', desc: 'Vector stores, Gemini & custom AI workflows' },
+      { title: 'Workflow Automation', desc: 'n8n, Zapier & backend process orchestration' },
+      { title: 'Data Science & ML', desc: 'Forecasting models, Python & analytics pipelines' },
+      { title: 'AI Chatbot Developers', desc: 'Support automation & conversational interfaces' }
+    ]
+  },
+  {
+    id: 'design',
+    label: 'Design & Creative',
+    icon: Palette,
+    items: [
+      { title: 'UI/UX Product Designers', desc: 'Figma systems, prototypes & user research' },
+      { title: 'Design System Leads', desc: 'Component libraries, tokens & accessibility' },
+      { title: 'Brand & Visual Design', desc: 'Marketing sites, identity & pitch decks' },
+      { title: 'Motion & Interaction', desc: 'Micro-interactions & product walkthroughs' }
+    ]
+  },
+  {
+    id: 'marketing',
+    label: 'Marketing & Growth',
+    icon: TrendingUp,
+    items: [
+      { title: 'Technical SEO', desc: 'Core Web Vitals, schema & organic growth' },
+      { title: 'Developer Marketing', desc: 'Docs, launches & technical content strategy' },
+      { title: 'Data & Analytics', desc: 'Looker, SQL & attribution modeling' },
+      { title: 'Content & Copywriting', desc: 'Case studies, landing pages & whitepapers' }
+    ]
+  }
+];
+
 export const Header: React.FC<HeaderProps> = ({
   currentUser,
   currentRole,
@@ -23,226 +82,183 @@ export const Header: React.FC<HeaderProps> = ({
   activeNav,
   onNavigate
 }) => {
-  const [megaMenuOpen, setMegaMenuOpen] = useState<string | null>(null);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [activeMegaCat, setActiveMegaCat] = useState('dev');
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  const toggleMegaMenu = (menuName: string) => {
-    setMegaMenuOpen(megaMenuOpen === menuName ? null : menuName);
-  };
+  const activeCategoryData =
+    MEGA_MENU_CATEGORIES.find((c) => c.id === activeMegaCat) || MEGA_MENU_CATEGORIES[0];
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#D5E0D5]">
+    <header
+      className="sticky top-0 z-40 bg-white border-b border-[#D5E0D5]"
+      onMouseLeave={() => setMegaOpen(false)}
+    >
       {/* Top Announcement Bar */}
-      <div className="bg-[#13544E] text-white px-4 py-2 text-xs font-medium text-center flex items-center justify-center gap-2">
-        <span>Hire the top 1% of verified Java & Full-Stack talent on Business Plus.</span>
+      <div className="bg-[#13544E] text-white text-xs py-2 px-4 text-center">
+        <span>Hire the top 1% of verified Java &amp; Full-Stack talent on Business Plus. </span>
         <button
-          onClick={() => onNavigate('jobs')}
-          className="underline hover:text-[#E4EBE4] font-semibold cursor-pointer whitespace-nowrap"
+          type="button"
+          onClick={() => {
+            onNavigate('home');
+            setTimeout(() => {
+              document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          }}
+          className="underline font-semibold hover:text-[#E4EBE4] transition-colors cursor-pointer"
         >
           Explore Enterprise Shortlists →
         </button>
       </div>
 
-      {/* Main 64px Navigation Bar */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-        {/* Left: Brand + Primary Nav */}
-        <div className="flex items-center gap-8">
+      {/* Main Sticky Navbar */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Left: Wordmark + Primary Nav */}
+        <div className="flex items-center gap-6">
           <button
+            type="button"
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-0.5 text-2xl font-bold tracking-tight text-[#001E00] cursor-pointer hover:opacity-95"
+            className="flex items-center gap-0.5 text-2xl font-bold tracking-tight text-[#001E00] cursor-pointer"
             aria-label="DevPort Home"
           >
             <span>DevPort</span>
-            <span className="text-[#14A800] text-3xl leading-none">.</span>
+            <span className="text-[#14A800]">.</span>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-[#001E00]">
-            {/* Hire Talent Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => toggleMegaMenu('hire')}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors cursor-pointer hover:text-[#14A800] ${
-                  megaMenuOpen === 'hire' ? 'text-[#14A800] bg-[#F2F7F2]' : ''
-                }`}
-                aria-expanded={megaMenuOpen === 'hire'}
-              >
-                <span>Hire talent</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${megaMenuOpen === 'hire' ? 'rotate-180' : ''}`} />
-              </button>
-
-              {megaMenuOpen === 'hire' && (
-                <div className="absolute top-full left-0 mt-2 w-[420px] bg-white rounded-2xl shadow-xl border border-[#D5E0D5] p-5 z-50 animate-in fade-in slide-in-from-top-2">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#5E6D55] mb-3">
-                    Popular Categories
-                  </div>
-                  <div className="space-y-2">
-                    <button
-                      onClick={() => {
-                        setMegaMenuOpen(null);
-                        onNavigate('home');
-                      }}
-                      className="w-full text-left p-2.5 rounded-xl hover:bg-[#F2F7F2] transition-colors cursor-pointer"
-                    >
-                      <div className="font-semibold text-sm text-[#001E00]">Development & IT</div>
-                      <div className="text-xs text-[#5E6D55]">Java 21, Spring Boot, React, MySQL, Cloud</div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setMegaMenuOpen(null);
-                        onNavigate('home');
-                      }}
-                      className="w-full text-left p-2.5 rounded-xl hover:bg-[#F2F7F2] transition-colors cursor-pointer"
-                    >
-                      <div className="font-semibold text-sm text-[#001E00]">AI & Automation</div>
-                      <div className="text-xs text-[#5E6D55]">Workflow Pipelines, LLM Integrations, LangChain</div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setMegaMenuOpen(null);
-                        onNavigate('home');
-                      }}
-                      className="w-full text-left p-2.5 rounded-xl hover:bg-[#F2F7F2] transition-colors cursor-pointer"
-                    >
-                      <div className="font-semibold text-sm text-[#001E00]">Design & Creative</div>
-                      <div className="text-xs text-[#5E6D55]">DevPort Air System, Figma, Product UX</div>
-                    </button>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#D5E0D5] flex justify-between items-center text-xs">
-                    <span className="text-[#5E6D55]">Need an instant match?</span>
-                    <button
-                      onClick={() => {
-                        setMegaMenuOpen(null);
-                        onPostJobClick();
-                      }}
-                      className="text-[#14A800] font-semibold hover:underline cursor-pointer"
-                    >
-                      Post a free job →
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Find Work */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             <button
-              onClick={() => onNavigate('jobs')}
-              className={`px-3 py-2 rounded-lg transition-colors cursor-pointer hover:text-[#14A800] ${
-                activeNav === 'jobs' ? 'text-[#14A800] font-semibold' : ''
+              type="button"
+              onClick={() => setMegaOpen(!megaOpen)}
+              onMouseEnter={() => setMegaOpen(true)}
+              className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-[#001E00] hover:text-[#14A800] rounded-full transition-colors cursor-pointer"
+            >
+              <span>Hire talent</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${megaOpen ? 'rotate-180 text-[#14A800]' : ''}`}
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMegaOpen(false);
+                onNavigate('jobs');
+              }}
+              className={`px-3 py-2 text-sm font-medium rounded-full transition-colors cursor-pointer ${
+                activeNav === 'jobs' ? 'text-[#14A800] font-semibold' : 'text-[#001E00] hover:text-[#14A800]'
               }`}
             >
               Find work
             </button>
-
-            {/* Dashboard */}
             <button
-              onClick={() => onNavigate('dashboard')}
-              className={`px-3 py-2 rounded-lg transition-colors cursor-pointer hover:text-[#14A800] ${
-                activeNav === 'dashboard' ? 'text-[#14A800] font-semibold' : ''
+              type="button"
+              onClick={() => {
+                setMegaOpen(false);
+                onNavigate('dashboard');
+              }}
+              className={`px-3 py-2 text-sm font-medium rounded-full transition-colors cursor-pointer ${
+                activeNav === 'dashboard'
+                  ? 'text-[#14A800] font-semibold'
+                  : 'text-[#001E00] hover:text-[#14A800]'
               }`}
             >
               My Workspace
             </button>
-
-            {/* Pricing */}
             <button
+              type="button"
               onClick={() => {
+                setMegaOpen(false);
                 onNavigate('home');
-                const el = document.getElementById('pricing-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                  document.getElementById('pricing-section')?.scrollIntoView({ behavior: 'smooth' });
+                }, 60);
               }}
-              className="px-3 py-2 rounded-lg transition-colors cursor-pointer hover:text-[#14A800]"
+              className="px-3 py-2 text-sm font-medium text-[#001E00] hover:text-[#14A800] rounded-full transition-colors cursor-pointer"
             >
               Pricing
             </button>
           </nav>
         </div>
 
-        {/* Right: Actions, Role Switcher & Auth */}
-        <div className="flex items-center gap-3">
-          {/* Dual Audience Mode Toggle */}
-          <div className="hidden sm:flex items-center bg-[#F2F7F2] p-1 rounded-full border border-[#D5E0D5]">
+        {/* Right: Role Switcher, Post Job, Auth */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="hidden md:flex items-center bg-[#F2F7F2] p-1 rounded-full border border-[#D5E0D5]">
             <button
+              type="button"
               onClick={() => onRoleChange('CLIENT')}
               className={`px-3 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
                 currentRole === 'CLIENT'
-                  ? 'bg-white text-[#001E00] shadow-sm'
+                  ? 'bg-white text-[#001E00] shadow-xs border border-[#D5E0D5]'
                   : 'text-[#5E6D55] hover:text-[#001E00]'
               }`}
-              title="Switch to Client perspective"
             >
               Client (Hire)
             </button>
             <button
+              type="button"
               onClick={() => onRoleChange('FREELANCER')}
               className={`px-3 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
                 currentRole === 'FREELANCER'
-                  ? 'bg-white text-[#001E00] shadow-sm'
+                  ? 'bg-white text-[#001E00] shadow-xs border border-[#D5E0D5]'
                   : 'text-[#5E6D55] hover:text-[#001E00]'
               }`}
-              title="Switch to Freelancer perspective"
             >
               Freelancer (Work)
             </button>
           </div>
 
-          {/* Post a Job button for clients */}
-          {currentRole === 'CLIENT' && (
-            <button
-              onClick={onPostJobClick}
-              className="hidden md:flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#001E00] bg-white border border-[#001E00] rounded-full hover:bg-[#F2F7F2] transition-colors cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5 text-[#14A800]" />
-              <span>Post a Job</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onPostJobClick}
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#001E00] bg-white border border-[#001E00] hover:bg-[#F2F7F2] rounded-full transition-colors cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Post a Job</span>
+          </button>
 
-          {/* User Account / Login */}
           {currentUser ? (
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                className="flex items-center gap-2 p-1 pl-2 pr-3 bg-white border border-[#D5E0D5] rounded-full hover:border-[#001E00] transition-colors cursor-pointer"
+                className="flex items-center gap-2 py-1 pl-1.5 pr-3 bg-white border border-[#D5E0D5] hover:border-[#001E00] rounded-full transition-colors cursor-pointer"
               >
                 <img
                   src={currentUser.avatar}
                   alt={currentUser.name}
                   className="w-7 h-7 rounded-full object-cover border border-[#D5E0D5]"
                 />
-                <span className="text-xs font-semibold text-[#001E00] max-w-[90px] truncate">
+                <span className="text-xs font-semibold text-[#001E00] max-w-[110px] truncate">
                   {currentUser.name}
                 </span>
-                <ChevronDown className="w-3 h-3 text-[#5E6D55]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#5E6D55]" />
               </button>
 
               {userDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-[#D5E0D5] p-3 z-50">
-                  <div className="px-3 py-2 border-b border-[#D5E0D5] mb-2">
+                <div className="absolute right-0 top-full mt-2 w-60 bg-white rounded-2xl shadow-xl border border-[#D5E0D5] p-2 z-50">
+                  <div className="px-3 py-2 border-b border-[#E4EBE4] mb-1">
                     <div className="text-xs font-bold text-[#001E00]">{currentUser.name}</div>
                     <div className="text-[11px] text-[#5E6D55] truncate">{currentUser.email}</div>
-                    <div className="mt-1 inline-block px-2 py-0.5 text-[10px] font-semibold bg-[#F2F7F2] text-[#14A800] rounded-full">
-                      {currentUser.role === 'CLIENT' ? 'Client Account' : 'Freelancer Account'}
-                    </div>
                   </div>
-
                   <button
+                    type="button"
                     onClick={() => {
                       setUserDropdownOpen(false);
                       onNavigate('dashboard');
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#001E00] hover:bg-[#F2F7F2] rounded-lg transition-colors cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#001E00] hover:bg-[#F2F7F2] rounded-xl cursor-pointer"
                   >
-                    <Briefcase className="w-4 h-4 text-[#5E6D55]" />
-                    <span>Workspace Dashboard</span>
+                    <Briefcase className="w-3.5 h-3.5 text-[#5E6D55]" />
+                    <span>My Workspace</span>
                   </button>
-
                   <button
+                    type="button"
                     onClick={() => {
                       setUserDropdownOpen(false);
                       onLogout();
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer mt-1"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#5E6D55] hover:bg-[#F2F7F2] hover:text-[#001E00] rounded-xl cursor-pointer mt-0.5"
                   >
-                    <LogOut className="w-4 h-4 text-red-500" />
+                    <LogOut className="w-3.5 h-3.5" />
                     <span>Sign out</span>
                   </button>
                 </div>
@@ -251,14 +267,16 @@ export const Header: React.FC<HeaderProps> = ({
           ) : (
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => onOpenAuth('login')}
-                className="px-3.5 py-2 text-xs font-semibold text-[#001E00] hover:text-[#14A800] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3 py-2 text-xs sm:text-sm font-semibold text-[#001E00] hover:text-[#14A800] cursor-pointer"
               >
                 Log in
               </button>
               <button
+                type="button"
                 onClick={() => onOpenAuth('register')}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#14A800] hover:bg-[#108A00] rounded-full transition-colors cursor-pointer shadow-sm whitespace-nowrap"
+                className="px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold bg-[#14A800] hover:bg-[#108A00] text-white rounded-full transition-colors cursor-pointer"
               >
                 Sign up
               </button>
@@ -266,6 +284,59 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
       </div>
+
+      {/* Mega Menu Panel */}
+      {megaOpen && (
+        <div className="hidden lg:block absolute left-0 right-0 top-full bg-white border-b border-[#D5E0D5] shadow-xl z-50">
+          <div className="max-w-[1360px] mx-auto px-8 py-6 grid grid-cols-12 gap-8">
+            <div className="col-span-3 space-y-1 border-r border-[#E4EBE4] pr-4">
+              {MEGA_MENU_CATEGORIES.map((cat) => {
+                const Icon = cat.icon;
+                const isActive = activeMegaCat === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onMouseEnter={() => setActiveMegaCat(cat.id)}
+                    onClick={() => setActiveMegaCat(cat.id)}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#F2F7F2] text-[#001E00] font-semibold'
+                        : 'text-[#5E6D55] hover:bg-[#F9F9F9] hover:text-[#001E00]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#14A800]' : 'text-[#5E6D55]'}`} />
+                      <span>{cat.label}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 opacity-60" />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="col-span-9 grid grid-cols-2 gap-4">
+              {activeCategoryData.items.map((item) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => {
+                    setMegaOpen(false);
+                    onNavigate('home');
+                    setTimeout(() => {
+                      document.getElementById('talent-section')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 60);
+                  }}
+                  className="text-left p-4 rounded-xl border border-transparent hover:border-[#D5E0D5] hover:bg-[#F2F7F2]/60 transition-all cursor-pointer"
+                >
+                  <div className="text-sm font-bold text-[#001E00] mb-1">{item.title}</div>
+                  <div className="text-xs text-[#5E6D55]">{item.desc}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

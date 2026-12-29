@@ -121,7 +121,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Senior Java 21 & React Architect for Scalable Marketplace"
-              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
             />
           </div>
 
@@ -134,7 +134,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+                className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
               >
                 <option value="Development & IT">Development & IT</option>
                 <option value="AI & Automation">AI & Automation</option>
@@ -151,7 +151,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
               <select
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value as any)}
-                className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+                className="w-full text-xs sm:text-sm px-3.5 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
               >
                 <option value="ENTRY">Entry Level</option>
                 <option value="INTERMEDIATE">Intermediate (2-5 years)</option>
@@ -171,7 +171,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Outline your project scope, deliverables, architecture requirements, and milestone expectations..."
-              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
             />
           </div>
 
@@ -185,7 +185,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
               value={skillsText}
               onChange={(e) => setSkillsText(e.target.value)}
               placeholder="Java 21, Spring Boot, React, MySQL, REST API"
-              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F9F9F9] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
+              className="w-full text-xs sm:text-sm px-4 py-2.5 bg-[#F2F7F2] border border-[#D5E0D5] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14A800]"
             />
           </div>
 
@@ -229,7 +229,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                     max="300"
                     value={hourlyMin}
                     onChange={(e) => setHourlyMin(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-[#F9F9F9] border border-[#D5E0D5] rounded-lg mt-0.5"
+                    className="w-full text-xs px-3 py-2 bg-[#F2F7F2] border border-[#D5E0D5] rounded-lg mt-0.5"
                   />
                 </div>
                 <div>
@@ -240,7 +240,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                     max="500"
                     value={hourlyMax}
                     onChange={(e) => setHourlyMax(e.target.value)}
-                    className="w-full text-xs px-3 py-2 bg-[#F9F9F9] border border-[#D5E0D5] rounded-lg mt-0.5"
+                    className="w-full text-xs px-3 py-2 bg-[#F2F7F2] border border-[#D5E0D5] rounded-lg mt-0.5"
                   />
                 </div>
               </div>
@@ -252,7 +252,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                   min="100"
                   value={fixedBudget}
                   onChange={(e) => setFixedBudget(e.target.value)}
-                  className="w-full text-xs px-3 py-2 bg-[#F9F9F9] border border-[#D5E0D5] rounded-lg mt-0.5"
+                  className="w-full text-xs px-3 py-2 bg-[#F2F7F2] border border-[#D5E0D5] rounded-lg mt-0.5"
                 />
               </div>
             )}

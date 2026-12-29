@@ -182,7 +182,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 <button
                   onClick={() => setActiveTab('proposals')}
-                  className="px-4 py-2 text-xs font-semibold text-[#14A800] bg-[#F2F7F2] hover:bg-[#E4EBE4] rounded-full transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-[#14A800] bg-[#F2F7F2] hover:bg-[#D5E0D5] rounded-full transition-colors cursor-pointer"
                 >
                   Review Proposals ({job.proposalsCount})
                 </button>
@@ -228,10 +228,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     <span
                       className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mt-1 ${
                         prop.status === 'ACCEPTED'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-emerald-100 text-[#001E00]'
                           : prop.status === 'DECLINED'
                           ? 'bg-red-100 text-red-800'
-                          : 'bg-amber-100 text-amber-800'
+                          : 'bg-amber-100 text-[#001E00]'
                       }`}
                     >
                       {prop.status.replace('_', ' ')}
@@ -239,7 +239,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 bg-[#F9F9F9] rounded-xl text-xs text-[#001E00] leading-relaxed italic">
+                <div className="p-4 bg-[#F2F7F2] rounded-xl text-xs text-[#001E00] leading-relaxed italic">
                   "{prop.coverLetter}"
                 </div>
 

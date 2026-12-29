@@ -68,8 +68,8 @@ export const ProjectScoping: React.FC<ProjectScopingProps> = ({
   };
 
   return (
-    <section className="bg-[#F2F7F2] rounded-3xl border border-[#D5E0D5] p-6 sm:p-10 my-12">
-      <div className="max-w-4xl mx-auto">
+    <section className="bg-[#F2F7F2] rounded-3xl border border-[#D5E0D5] p-6 sm:p-10">
+      <div>
         {/* Header with New badge */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-2">
@@ -199,7 +199,7 @@ export const ProjectScoping: React.FC<ProjectScopingProps> = ({
           /* Tailored Project Scope Output */
           <div className="bg-white rounded-2xl border border-[#D5E0D5] p-6 sm:p-8 shadow-sm animate-in fade-in">
             <div className="flex items-center justify-between gap-4 mb-4">
-              <span className="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full flex items-center gap-1">
+              <span className="text-xs font-bold px-3 py-1 bg-emerald-100 text-[#001E00] rounded-full flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-[#14A800]" />
                 Tailored Recommendation
               </span>
@@ -237,7 +237,7 @@ export const ProjectScoping: React.FC<ProjectScopingProps> = ({
                 {recommendation.recommendedSkills.map((sk) => (
                   <span
                     key={sk}
-                    className="px-3 py-1 text-xs font-medium bg-[#E4EBE4] text-[#001E00] rounded-full"
+                    className="px-3 py-1 text-xs font-medium bg-[#D5E0D5] text-[#001E00] rounded-full"
                   >
                     {sk}
                   </span>
@@ -256,7 +256,7 @@ export const ProjectScoping: React.FC<ProjectScopingProps> = ({
                     <div
                       key={freelancer.id}
                       onClick={() => onSelectFreelancer(freelancer)}
-                      className="p-3 bg-[#F9F9F9] hover:bg-white rounded-xl border border-[#D5E0D5] hover:border-[#14A800] transition-all cursor-pointer flex items-center gap-3"
+                      className="p-3 bg-[#F2F7F2] hover:bg-white rounded-xl border border-[#D5E0D5] hover:border-[#14A800] transition-all cursor-pointer flex items-center gap-3"
                     >
                       <img
                         src={freelancer.avatar}

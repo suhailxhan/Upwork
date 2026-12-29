@@ -14,6 +14,12 @@ import { FreelancerProfileModal } from './components/FreelancerProfileModal';
 import { AuthModal } from './components/AuthModal';
 import { JobsPage } from './pages/JobsPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { DocsPage } from './pages/DocsPage';
+import {
+  DEFAULT_DOC_SLUG,
+  DocActionType,
+  parseDocSlugFromHash
+} from './data/footerDocs';
 import { api, ScopeRecommendation } from './services/api';
 import { FreelancerProfile, Job, Proposal, User } from '../server';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
@@ -21,7 +27,8 @@ import { CheckCircle2, ArrowRight } from 'lucide-react';
 export default function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [currentRole, setCurrentRole] = useState<'CLIENT' | 'FREELANCER'>('CLIENT');
-  const [activeNav, setActiveNav] = useState<'home' | 'jobs' | 'dashboard'>('home');
+  const [activeNav, setActiveNav] = useState<'home' | 'jobs' | 'dashboard' | 'docs'>('home');
+  const [activeDocSlug, setActiveDocSlug] = useState<string>(DEFAULT_DOC_SLUG);
 
   // Freelancer directory state
   const [freelancers, setFreelancers] = useState<FreelancerProfile[]>([]);
@@ -51,10 +58,10 @@ export default function App() {
   ];
 
   const subSpecialties = [
-    { name: 'Full Stack Development', count: '1,208+ available' },
-    { name: 'Java 21 & Spring Boot', count: '942+ available' },
-    { name: 'React & TypeScript', count: '1,540+ available' },
-    { name: 'Cloud Infrastructure', count: '610+ available' }
+    { name: 'Full Stack Development', count: '1,208+' },
+    { name: 'Java 21 & Spring Boot', count: '942+' },
+    { name: 'React & TypeScript', count: '1,540+' },
+    { name: 'Cloud Infrastructure', count: '610+' }
   ];
 
   const showToast = (msg: string) => {
@@ -64,7 +71,7 @@ export default function App() {
     }, 4000);
   };
 
-  // Load initial user and freelancers
+  // Load initial user and freelancers + sync #docs/<slug> deep links
   useEffect(() => {
     api
       .getMe()
@@ -75,7 +82,52 @@ export default function App() {
       .catch((err) => console.log('Auth check:', err));
 
     loadFreelancers();
+
+    const syncFromHash = () => {
+      const slug = parseDocSlugFromHash(window.location.hash);
+      if (slug) {
+        setActiveDocSlug(slug);
+        setActiveNav('docs');
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
   }, []);
+
+  const openDocPage = (slug: string) => {
+    setActiveDocSlug(slug);
+    setActiveNav('docs');
+    window.history.replaceState(null, '', `#docs/${slug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigate = (view: 'home' | 'jobs' | 'dashboard') => {
+    setActiveNav(view);
+    if (window.location.hash.startsWith('#docs/')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDocAction = (action: DocActionType) => {
+    if (action === 'post-job') {
+      setScopedJobData(null);
+      setPostJobOpen(true);
+    } else if (action === 'browse-jobs') {
+      handleNavigate('jobs');
+    } else if (action === 'workspace') {
+      handleNavigate('dashboard');
+    } else if (action === 'explore-talent') {
+      handleNavigate('home');
+      setTimeout(() => {
+        document.getElementById('talent-section')?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      handleNavigate('home');
+    }
+  };
 
   const loadFreelancers = async (query?: string, category?: string) => {
     setLoadingFreelancers(true);
@@ -104,14 +156,9 @@ export default function App() {
   };
 
   const handleHeroSearch = (query: string) => {
-    if (currentRole === 'CLIENT') {
-      setSearchQuery(query);
-      loadFreelancers(query, activeCategory);
-      const el = document.getElementById('talent-section');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setActiveNav('jobs');
-    }
+    setSearchQuery(query);
+    loadFreelancers(query, activeCategory);
+    document.getElementById('talent-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handlePostScopedJob = (scope: ScopeRecommendation) => {
@@ -124,16 +171,16 @@ export default function App() {
   };
 
   const handleProposalSubmitted = (proposal: Proposal) => {
-    showToast(`Proposal of $${proposal.bidAmount} submitted to client!`);
+    showToast(`Proposal of $${proposal.bidAmount} submitted successfully!`);
   };
 
   return (
     <div className="min-h-screen bg-white text-[#001E00] flex flex-col font-sans">
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#001E00] text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/20 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-3">
-          <CheckCircle2 className="w-5 h-5 text-[#14A800]" />
-          <span className="text-xs font-semibold">{toastMessage}</span>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#001E00] text-white px-5 py-3 rounded-xl shadow-xl border border-[#14A800]/50 flex items-center gap-3">
+          <CheckCircle2 className="w-4 h-4 text-[#14A800] shrink-0" />
+          <span className="text-xs sm:text-sm font-medium">{toastMessage}</span>
         </div>
       )}
 
@@ -143,7 +190,7 @@ export default function App() {
         currentRole={currentRole}
         onRoleChange={(role) => {
           setCurrentRole(role);
-          showToast(`Switched view to ${role === 'CLIENT' ? 'Client (Hire)' : 'Freelancer (Work)'}`);
+          showToast(`Switched view to ${role === 'CLIENT' ? 'Client (Hire)' : 'Freelancer (Work)'}.`);
         }}
         onOpenAuth={(mode) => {
           setAuthMode(mode);
@@ -151,54 +198,56 @@ export default function App() {
         }}
         onLogout={() => {
           setCurrentUser(null);
-          showToast('Signed out of account');
+          showToast('Signed out successfully.');
         }}
         onPostJobClick={() => {
           setScopedJobData(null);
           setPostJobOpen(true);
         }}
         activeNav={activeNav}
-        onNavigate={(view) => setActiveNav(view)}
+        onNavigate={handleNavigate}
       />
 
-      {/* Main Page Routing */}
+      {/* Main Home Landing View */}
       {activeNav === 'home' && (
         <main className="flex-1">
-          {/* Hero Section & Natural Language Search */}
+          {/* Hero Section */}
           <HeroSearch
-            currentRole={currentRole}
-            onRoleToggle={(role) => setCurrentRole(role)}
             onSearch={handleHeroSearch}
-            onSelectPrompt={handleHeroSearch}
             onPostJobClick={() => {
               setScopedJobData(null);
               setPostJobOpen(true);
             }}
-            onNavigateToJobs={() => setActiveNav('jobs')}
+            onBrowseJobsClick={() => handleNavigate('jobs')}
+            currentRole={currentRole}
+            onRoleChange={(role) => {
+              setCurrentRole(role);
+              showToast(`Switched view to ${role === 'CLIENT' ? 'Client (Hire)' : 'Freelancer (Work)'}.`);
+            }}
           />
 
           {/* Talent Marketplace Showcase */}
-          <section id="talent-section" className="py-16 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <section id="talent-section" className="max-w-[1360px] mx-auto px-4 sm:px-8 py-16 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#14A800] mb-2 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#14A800]">
                   Top Rated Marketplace
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#001E00]">
+                <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#001E00] mt-1">
                   Hire the top 1% of specialized talent
                 </h2>
               </div>
 
               <button
-                onClick={() => setActiveNav('jobs')}
-                className="text-xs font-bold text-[#14A800] hover:text-[#108A00] flex items-center gap-1 cursor-pointer"
+                type="button"
+                onClick={() => handleNavigate('jobs')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14A800] hover:text-[#108A00] hover:underline cursor-pointer self-start sm:self-auto"
               >
                 <span>Browse all open contracts</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Category Navigation Bar & Sub-Specialty Pills */}
             <CategoryTabs
               categories={categories}
               activeCategory={activeCategory}
@@ -208,33 +257,34 @@ export default function App() {
               onSelectSubSpecialty={handleSubSpecialtySelect}
             />
 
-            {/* Freelancer Profile Cards Grid */}
-            <div className="mt-8">
-              {loadingFreelancers ? (
-                <div className="py-20 text-center text-xs text-[#5E6D55]">
-                  Loading verified talent profiles...
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {freelancers.map((freelancer) => (
-                    <FreelancerCard
-                      key={freelancer.id}
-                      freelancer={freelancer}
-                      onSelect={(f) => setSelectedFreelancer(f)}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
+            {loadingFreelancers ? (
+              <div className="py-16 text-center text-sm text-[#5E6D55]">
+                Loading verified talent profiles...
+              </div>
+            ) : freelancers.length === 0 ? (
+              <div className="py-16 text-center bg-[#F2F7F2] rounded-2xl border border-[#D5E0D5] text-sm text-[#5E6D55]">
+                No verified profiles matched your filter. Try another skill or category.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {freelancers.map((freelancer) => (
+                  <FreelancerCard
+                    key={freelancer.id}
+                    freelancer={freelancer}
+                    onSelect={(f) => setSelectedFreelancer(f)}
+                  />
+                ))}
+              </div>
+            )}
           </section>
 
-          {/* Interactive AI Project Scoping Micro-Quiz Widget */}
-          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Interactive AI Project Scoping Section */}
+          <section className="max-w-[1360px] mx-auto px-4 sm:px-8 pb-16">
             <ProjectScoping
               onPostScopedJob={handlePostScopedJob}
               onSelectFreelancer={(f) => setSelectedFreelancer(f)}
             />
-          </div>
+          </section>
 
           {/* Dual-Path How It Works */}
           <HowItWorks
@@ -242,13 +292,13 @@ export default function App() {
               setScopedJobData(null);
               setPostJobOpen(true);
             }}
-            onBrowseJobsClick={() => setActiveNav('jobs')}
+            onBrowseJobsClick={() => handleNavigate('jobs')}
           />
 
-          {/* Pricing & Plan Comparison */}
+          {/* Pricing Plans */}
           <PricingCards
             onSelectPlan={(plan) => {
-              showToast(`Selected ${plan} plan. Free onboarding activated.`);
+              showToast(`Selected ${plan} plan.`);
               if (plan === 'Business Plus') {
                 setPostJobOpen(true);
               }
@@ -262,7 +312,7 @@ export default function App() {
 
       {/* Jobs Board View */}
       {activeNav === 'jobs' && (
-        <main className="flex-1 bg-[#F9F9F9]">
+        <main className="flex-1 bg-white">
           <JobsPage
             currentUser={currentUser}
             onApplyJob={(j) => setApplyJob(j)}
@@ -276,7 +326,7 @@ export default function App() {
 
       {/* Workspace Dashboard View */}
       {activeNav === 'dashboard' && (
-        <main className="flex-1 bg-[#F9F9F9]">
+        <main className="flex-1 bg-white">
           <DashboardPage
             currentUser={currentUser}
             currentRole={currentRole}
@@ -284,13 +334,25 @@ export default function App() {
               setScopedJobData(null);
               setPostJobOpen(true);
             }}
-            onBrowseJobsClick={() => setActiveNav('jobs')}
+            onBrowseJobsClick={() => handleNavigate('jobs')}
+          />
+        </main>
+      )}
+
+      {/* Documentation & Footer Info Hub */}
+      {activeNav === 'docs' && (
+        <main className="flex-1 bg-white">
+          <DocsPage
+            activeSlug={activeDocSlug}
+            onSelectDoc={openDocPage}
+            onBackHome={() => handleNavigate('home')}
+            onAction={handleDocAction}
           />
         </main>
       )}
 
       {/* Global Footer */}
-      <Footer />
+      <Footer onOpenDoc={openDocPage} />
 
       {/* Post a Job Modal */}
       <PostJobModal
@@ -325,7 +387,7 @@ export default function App() {
         onClose={() => setSelectedFreelancer(null)}
         freelancer={selectedFreelancer}
         currentUser={currentUser}
-        onPostJobForFreelancer={(f) => {
+        onPostJobForFreelancer={() => {
           setPostJobOpen(true);
         }}
       />
@@ -338,7 +400,7 @@ export default function App() {
         onAuthSuccess={(u) => {
           setCurrentUser(u);
           setCurrentRole(u.role);
-          showToast(`Logged in as ${u.name}`);
+          showToast(`Logged in as ${u.name}.`);
         }}
       />
     </div>
