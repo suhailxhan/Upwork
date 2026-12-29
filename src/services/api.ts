@@ -1,4 +1,4 @@
-// Dedicated API Client Layer matching Section 7 of Upwork specification
+// Dedicated API Client Layer matching Section 7 of DevPort specification
 import {
   FreelancerProfile,
   Job,

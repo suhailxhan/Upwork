@@ -77,7 +77,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onPostJobClick, onBrowse
               Simple & Transparent
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#001E00]">
-              How Upwork works
+              How DevPort works
             </h2>
           </div>
 

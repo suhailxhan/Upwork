@@ -90,7 +90,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
               <Briefcase className="w-5 h-5 text-[#14A800]" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#001E00]">Post a Job on Upwork</h2>
+              <h2 className="text-lg font-bold text-[#001E00]">Post a Job on DevPort</h2>
               <p className="text-xs text-[#5E6D55]">Reach top verified full-stack talent in minutes</p>
             </div>
           </div>

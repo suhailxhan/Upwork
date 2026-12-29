@@ -151,10 +151,10 @@ export const SubmitProposalModal: React.FC<SubmitProposalModalProps> = ({
             />
           </div>
 
-          {/* Upwork Protection Notice */}
+          {/* DevPort Protection Notice */}
           <div className="flex items-center gap-2 p-3 bg-emerald-50 rounded-xl text-emerald-800 text-[11px]">
             <ShieldCheck className="w-4 h-4 text-[#14A800] shrink-0" />
-            <span>Includes Upwork Hourly Payment Protection & Milestone Escrow.</span>
+            <span>Includes DevPort Hourly Payment Protection & Milestone Escrow.</span>
           </div>
 
           {/* Actions */}

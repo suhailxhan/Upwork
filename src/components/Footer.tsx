@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
               <li><a href="#jobs" className="hover:text-white transition-colors">Browse Full-Stack Jobs</a></li>
               <li><a href="#java" className="hover:text-white transition-colors">Java & Spring Boot Work</a></li>
               <li><a href="#protection" className="hover:text-white transition-colors">Payment Protection</a></li>
-              <li><a href="#community" className="hover:text-white transition-colors">Upwork Academy</a></li>
+              <li><a href="#community" className="hover:text-white transition-colors">DevPort Academy</a></li>
             </ul>
           </div>
 
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-[#D5E0D5]">
               <li><a href="#help" className="hover:text-white transition-colors">Help & Support</a></li>
               <li><a href="#stories" className="hover:text-white transition-colors">Success Stories</a></li>
-              <li><a href="#reviews" className="hover:text-white transition-colors">Upwork Reviews</a></li>
+              <li><a href="#reviews" className="hover:text-white transition-colors">DevPort Reviews</a></li>
               <li><a href="#guides" className="hover:text-white transition-colors">Engineering Benchmarks</a></li>
               <li><a href="#community" className="hover:text-white transition-colors">Community Forum</a></li>
               <li><a href="#blog" className="hover:text-white transition-colors">Tech Blog</a></li>
@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Social, App Badges & Legal Links */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#D5E0D5]">
           <div className="flex items-center gap-6">
-            <span className="font-bold text-white text-base">upwork.</span>
+            <span className="font-bold text-white text-base">DevPort.</span>
             <div className="flex items-center gap-4 text-xs">
               <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
               <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="text-[11px] text-[#D5E0D5]/70">
-            © 2026 Upwork® Global Inc. • All rights reserved.
+            © 2026 DevPort. • All rights reserved.
           </div>
         </div>
       </div>

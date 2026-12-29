@@ -1,7 +1,7 @@
-# Java Full-Stack Upwork Marketplace (College Mini-Project)
+# Java Full-Stack DevPort Marketplace (College Mini-Project)
 
 ## 1. Project Overview
-This repository implements an **Upwork-inspired Freelance Marketplace** designed with Upwork's signature **Air design system** (high-trust green palette `#14A800`, dual-audience toggle between Clients and Freelancers, AI project scoping, and structured milestone contracts).
+This repository implements **DevPort**, a freelance marketplace designed with the signature **Air design system** (high-trust green palette `#14A800`, dual-audience toggle between Clients and Freelancers, AI project scoping, and structured milestone contracts).
 
 ## 2. Technology Stack (Exact Specification)
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4, Lucide Icons, Vite

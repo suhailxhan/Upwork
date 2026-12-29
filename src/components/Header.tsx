@@ -50,9 +50,9 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => onNavigate('home')}
             className="flex items-center gap-0.5 text-2xl font-bold tracking-tight text-[#001E00] cursor-pointer hover:opacity-95"
-            aria-label="Upwork Home"
+            aria-label="DevPort Home"
           >
-            <span>upwork</span>
+            <span>DevPort</span>
             <span className="text-[#14A800] text-3xl leading-none">.</span>
           </button>
 
@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className="w-full text-left p-2.5 rounded-xl hover:bg-[#F2F7F2] transition-colors cursor-pointer"
                     >
                       <div className="font-semibold text-sm text-[#001E00]">Design & Creative</div>
-                      <div className="text-xs text-[#5E6D55]">Upwork Air System, Figma, Product UX</div>
+                      <div className="text-xs text-[#5E6D55]">DevPort Air System, Figma, Product UX</div>
                     </button>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#D5E0D5] flex justify-between items-center text-xs">

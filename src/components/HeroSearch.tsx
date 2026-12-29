@@ -24,7 +24,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     'Full-Stack Java 21 & React',
     'Spring Boot Microservices',
     'AI Workflow Automation',
-    'Upwork Air Design System',
+    'DevPort Air Design System',
     'MySQL & JPA Hibernate'
   ];
 
@@ -46,7 +46,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
       <div className="absolute inset-0 opacity-15 pointer-events-none mix-blend-overlay">
         <img
           src="/src/assets/images/hero_upwork_workspace_1797484462490.jpg"
-          alt="Upwork Collaborative Loft Workspace"
+          alt="DevPort Collaborative Loft Workspace"
           className="w-full h-full object-cover"
         />
       </div>

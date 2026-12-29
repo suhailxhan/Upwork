@@ -8,7 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Main Spring Boot Application Entry Point
- * College Mini-Project: Upwork Full Stack Freelance Marketplace
+ * College Mini-Project: DevPort Full Stack Freelance Marketplace
  * Tech Stack: Java 21, Spring Boot 3, Spring Data JPA, Hibernate, MySQL, React Vite
  */
 @SpringBootApplication

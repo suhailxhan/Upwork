@@ -24,7 +24,7 @@ export const ProjectScoping: React.FC<ProjectScopingProps> = ({
     'Save time & automate backend workflows',
     'Modernize legacy Java to Spring Boot 3',
     'Integrate AI Chatbot & LLM Pipelines',
-    'Redesign UX with Upwork Air System'
+    'Redesign UX with DevPort Air System'
   ];
 
   const budgetTimelineOptions = [

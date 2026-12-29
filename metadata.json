@@ -1,6 +1,6 @@
 {
-  "name": "Upwork Marketplace - Full Stack Freelance Platform",
-  "description": "High-trust two-sided freelance talent marketplace built with the Upwork Air design system, interactive AI scoping, dual-audience workflows, and complete REST architecture.",
+  "name": "DevPort - Full Stack Freelance Platform",
+  "description": "High-trust two-sided freelance talent marketplace built with the DevPort Air design system, interactive AI scoping, dual-audience workflows, and complete REST architecture.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

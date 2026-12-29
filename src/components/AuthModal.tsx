@@ -66,7 +66,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       <div className="bg-white rounded-3xl border border-[#D5E0D5] max-w-md w-full p-6 sm:p-8 shadow-2xl my-8">
         <div className="flex items-center justify-between pb-4 border-b border-[#D5E0D5]">
           <div className="flex items-center gap-1 text-xl font-bold tracking-tight text-[#001E00]">
-            <span>upwork</span>
+            <span>DevPort</span>
             <span className="text-[#14A800] text-2xl leading-none">.</span>
           </div>
 
@@ -92,7 +92,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 : 'text-[#5E6D55] hover:text-[#001E00]'
             }`}
           >
-            Log in to Upwork
+            Log in to DevPort
           </button>
           <button
             type="button"

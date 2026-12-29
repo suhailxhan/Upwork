@@ -64,7 +64,7 @@ export const FreelancerCard: React.FC<FreelancerCardProps> = ({ freelancer, onSe
           <span>·</span>
           <span>{freelancer.totalEarnings} earned</span>
 
-          {/* Upwork Badge */}
+          {/* DevPort Badge */}
           {freelancer.badge === 'Top Rated Plus' && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
               <Award className="w-3 h-3 text-amber-600" />

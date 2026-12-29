@@ -5,7 +5,7 @@ export const Testimonials: React.FC = () => {
   const testimonials = [
     {
       quote:
-        'Upwork allowed our FinTech team to scale our Java microservices architecture 3x faster than traditional recruiting. We found a Principal Spring Boot engineer within 48 hours.',
+        'DevPort allowed our FinTech team to scale our Java microservices architecture 3x faster than traditional recruiting. We found a Principal Spring Boot engineer within 48 hours.',
       author: 'Sarah Chen',
       title: 'VP of Product Engineering',
       company: 'FinScale Technologies',
@@ -13,7 +13,7 @@ export const Testimonials: React.FC = () => {
     },
     {
       quote:
-        'The quality of Top Rated Plus talent on Upwork is phenomenal. We overhauled our entire client design system to match Upwork Air with zero handoff friction.',
+        'The quality of Top Rated Plus talent on DevPort is phenomenal. We overhauled our entire client design system to match DevPort Air with zero handoff friction.',
       author: 'David Reynolds',
       title: 'Director of Technology',
       company: 'CloudOrbit Inc',
@@ -40,7 +40,7 @@ export const Testimonials: React.FC = () => {
             Trusted by leaders who build the future
           </h2>
           <p className="text-sm text-[#5E6D55]">
-            Discover how visionary founders and enterprise engineering teams ship faster with Upwork talent.
+            Discover how visionary founders and enterprise engineering teams ship faster with DevPort talent.
           </p>
         </div>
 
